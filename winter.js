@@ -13,10 +13,12 @@
   var css = document.createElement('style');
   css.textContent =
     '.wcap{position:absolute;pointer-events:none;z-index:6;height:26px;' +
-    'filter:drop-shadow(0 0 .8px rgba(60,100,120,.45)) drop-shadow(0 2px 2px rgba(40,80,95,.22));animation:wcapIn 1.1s cubic-bezier(.2,.8,.2,1) both}' +
+    'filter:drop-shadow(0 0 .7px rgba(60,100,120,.5)) drop-shadow(0 1.5px 1.5px rgba(40,80,95,.28));animation:wcapIn 1.1s cubic-bezier(.2,.8,.2,1) both}' +
     '.wcap svg{display:block;width:100%;height:100%;overflow:visible}' +
     '@keyframes wcapIn{from{opacity:0;transform:translateY(-10px) scaleY(.4);transform-origin:50% 100%}to{opacity:1;transform:none}}' +
     '#snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}' +
+    '.rev-scroll-wrap{padding-top:22px;margin-top:-22px}' +
+    '.svc-card{overflow:visible}.svc-card::before{left:24px}.svc-card:hover::before{width:calc(100% - 48px)}' +
     '@media (prefers-reduced-motion: reduce){.wcap{animation:none}}';
   document.head.appendChild(css);
 
@@ -72,7 +74,7 @@
       }
       var h = env * T * Math.max(0.35, nz);
       top.push([x, BASE - h]);
-      var lip = env * (1.2 + 1.6 * (0.5 + 0.5 * Math.sin(u * 17 + ph3)));   // jemný převis přes hranu
+      var lip = env * (0.4 + 0.9 * (0.5 + 0.5 * Math.sin(u * 17 + ph3)));   // jemný převis přes hranu
       bot.push([x, BASE + lip]);
     }
     bot.reverse();
@@ -87,8 +89,9 @@
     if (!w0) return;
     var inset = Math.min(r * 0.45, w0 * 0.22) + 3;
     var w = Math.max(30, w0 - inset * 2);
-    var T = Math.max(6, Math.min(15, w * 0.05));          // tloušťka sněhu podle šířky prvku
-    var clipped = cs.overflow !== 'visible' || el.matches('.rev-card');
+    var T = Math.max(7, Math.min(17, w * 0.055));
+    if (cs.position === 'fixed') T = Math.min(T, Math.max(4, (parseFloat(cs.top) || 0) - 1));          // tloušťka sněhu podle šířky prvku
+    var clipped = cs.overflow !== 'visible';
     var host = el;
     var left = inset, top = clipped ? -4 : -(BASE - 2);
     if (el.matches('.hero-frame')) { host = el.parentElement; left = el.offsetLeft + inset; top = el.offsetTop - (BASE - 2); clipped = false; }
@@ -110,7 +113,7 @@
     cap.innerHTML =
       '<svg viewBox="0 0 ' + w.toFixed(1) + ' ' + VH + '" preserveAspectRatio="none">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f5f9fb"/><stop offset="1" stop-color="#cddde6"/></linearGradient></defs>' +
+      '<stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f8fbfd"/><stop offset="1" stop-color="#dfeaf1"/></linearGradient></defs>' +
       '<path d="' + pathFor(w, T, rng(i * 7919 + 13)) + '" fill="url(#' + id + ')"/></svg>';
   }
 
