@@ -282,122 +282,43 @@ footer {
 .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.8s cubic-bezier(0.23,1,0.32,1), transform 0.8s cubic-bezier(0.23,1,0.32,1); }
 .reveal.visible { opacity:1; transform:translateY(0); }
 
-/* ── OPONA (galerie se závěsem) ── */
-.curtain-stage {
-  --stage-lt: #8FBFC4;
-  position: relative; overflow: hidden; isolation: isolate;
-  background: #0A1314; padding: 0 3rem 5rem;
-}
-.curtain-stage::before {
-  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(60% 50% at 50% 0%, rgba(47,93,98,0.45), transparent 75%);
-}
-.curtain-stage .gal-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
-.gal-top { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 6.5rem; margin-bottom: 2rem; }
-.gal-tag { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--stage-lt); margin-bottom: 0.75rem; }
-.gal-h { font-family: var(--serif); font-size: clamp(2rem,4vw,3rem); font-weight: 300; color: #EAF2F2; }
-.gal-h em { font-style: italic; color: var(--stage-lt); }
-.gal-link { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--stage-lt); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s; }
+/* ── SKLENĚNÁ GALERIE – výběr kategorií (matné sklo + čočka) ── */
+.glass-stage { position: relative; padding: 4rem 3rem 5rem; }
+.glass-stage .gal-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+.gal-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+.gal-tag { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+.gal-h { font-family: var(--serif); font-size: clamp(2rem,4vw,3rem); font-weight: 300; color: var(--dark); }
+.gal-h em { font-style: italic; color: var(--accent); }
+.gal-link { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: gap 0.3s; }
 .gal-link:hover { gap: 1rem; }
 
-.curtain-scene { position: relative; border-radius: 24px; overflow: hidden; background: #071012; }
-.curtain-scene::before {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(70% 90% at 50% 0%, rgba(255,226,170,0.30), transparent 72%);
-  mix-blend-mode: screen; opacity: 0; transition: opacity 1.4s ease 0.3s;
-}
-.curtain-scene.is-open::before { opacity: 1; }
-
-.cat-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 440px; gap: 8px;
-  padding: 34px 5.4% 16px; position: relative;
-}
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 440px; gap: 8px; position: relative; }
 .cat-tile {
-  position: relative; display: block; border-radius: 16px; overflow: hidden;
-  background: #16262A; text-decoration: none; color: #fff;
+  position: relative; display: block; border-radius: 22px; overflow: hidden;
+  background: rgba(214,224,224,0.6); text-decoration: none; color: #fff;
 }
 .cat-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
 .cat-tile:hover img, .cat-tile:focus-visible img { transform: scale(1.06); }
-.cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,11,12,0.8) 0%, rgba(5,11,12,0) 55%); pointer-events: none; }
-.cat-tile:focus-visible { outline: 2px solid var(--stage-lt); outline-offset: 2px; }
+.cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,11,12,0.7) 0%, rgba(5,11,12,0) 55%); pointer-events: none; }
+.cat-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cat-label { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5rem; }
 .cat-name { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.7rem; line-height: 1; }
-.cat-num { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; white-space: nowrap; }
-.is-armed .cat-tile { transform: scale(0.94); opacity: 0.4; transition: transform 1.1s cubic-bezier(0.2,0.8,0.2,1), opacity 1.1s ease; }
-.is-armed.is-open .cat-tile { transform: none; opacity: 1; }
-.is-armed.is-open .cat-tile:nth-child(1) { transition-delay: 0.45s; }
-.is-armed.is-open .cat-tile:nth-child(2) { transition-delay: 0.6s; }
-.is-armed.is-open .cat-tile:nth-child(3) { transition-delay: 0.75s; }
-.is-armed.is-open .cat-tile:nth-child(4) { transition-delay: 0.9s; }
+.cat-num { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }
 
-.curtain { display: none; position: absolute; top: 0; bottom: 0; width: 50.4%; z-index: 3; cursor: pointer;
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.40) 0, rgba(0,0,0,0.40) 5px, rgba(255,255,255,0.07) 15px, rgba(0,0,0,0.26) 27px, rgba(0,0,0,0.40) 36px),
-    linear-gradient(180deg, #1D5057 0%, #11353A 55%, #0A2327 100%);
-  box-shadow: inset 0 -70px 90px rgba(0,0,0,0.5);
-  transition: transform 1.5s cubic-bezier(0.7,0,0.2,1);
-}
-.is-armed .curtain { display: block; }
-.curtain-l { left: 0; transform-origin: 0 50%; }
-.curtain-r { right: 0; transform-origin: 100% 50%; }
-.curtain-l::after, .curtain-r::after { content: ''; position: absolute; top: 0; bottom: 0; width: 8px; }
-.curtain-l::after { right: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14)); }
-.curtain-r::after { left: 0; background: linear-gradient(270deg, transparent, rgba(255,255,255,0.14)); }
-.is-open .curtain { transform: scaleX(0.1); cursor: default; }
-
-.curtain-rod {
-  position: absolute; top: 0; left: 0; right: 0; height: 14px; z-index: 6;
-  background: linear-gradient(180deg, #E6CB92, #A9833F 60%, #6B521F);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-}
-
-.curtain-cordbox { display: none; position: absolute; top: 0; left: 50%; width: 48px; height: 300px; margin-left: -24px; z-index: 5; }
-.is-armed .curtain-cordbox { display: block; transition: opacity 0.6s ease 0.4s, visibility 0s linear 1s; }
-.is-open .curtain-cordbox { opacity: 0; visibility: hidden; pointer-events: none; }
-.curtain-cordbox svg { display: block; overflow: visible; }
-.curtain-pullwrap { animation: cordTug 6s ease-in-out 2.5s infinite; }
-.is-open .curtain-pullwrap { animation: none; }
-.curtain-pull { transition: transform 0.55s cubic-bezier(0.3,1.7,0.5,1); cursor: grab; touch-action: none; outline: none; }
-.curtain-pull:active { cursor: grabbing; }
-.curtain-pull.dragging { transition: none; }
-.curtain-focus { fill: none; stroke: var(--stage-lt); stroke-width: 1.5; opacity: 0; }
-.curtain-pull:focus-visible .curtain-focus { opacity: 1; }
-.curtain-hint {
-  display: none; position: absolute; left: calc(50% + 34px); top: 208px; width: 120px; z-index: 5; pointer-events: none;
-  font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1rem; line-height: 1.25;
-  color: rgba(255,255,255,0.7); transition: opacity 0.6s ease;
-}
-.is-armed .curtain-hint { display: block; }
-.is-open .curtain-hint { opacity: 0; }
-.curtain-foot { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
-.curtain-sound {
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  background: none; border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.6);
-  padding: 0.5rem 1rem; border-radius: 100px; cursor: pointer;
-  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-  transition: all 0.3s;
-}
-.curtain-sound:hover, .curtain-sound[aria-pressed="true"] { border-color: var(--stage-lt); color: var(--stage-lt); }
-.curtain-sound svg { width: 14px; height: 14px; }
-.curtain-sound .snd-on { display: none; }
-.curtain-sound[aria-pressed="true"] .snd-on { display: block; }
-.curtain-sound[aria-pressed="true"] .snd-off { display: none; }
-
-@keyframes cordTug {
-  0%, 84%, 100% { transform: translateY(0); } 88% { transform: translateY(12px); }
-  92% { transform: translateY(0); } 95% { transform: translateY(6px); } 98% { transform: translateY(0); }
+.glass-frame {
+  position: relative; border-radius: 32px; padding: 10px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.2) 100%);
+  border: 1px solid rgba(255,255,255,0.78);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 24px 70px rgba(47,93,98,0.16);
+  touch-action: pan-y;
 }
 
 @media (max-width: 960px) {
-  .curtain-stage { padding: 0 1.5rem 4rem; }
-  .gal-top { flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; padding-top: 5.5rem; }
-  .cat-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 250px; padding: 34px 6% 14px; }
+  .glass-stage { padding: 3rem 1.5rem 4rem; }
+  .gal-top { flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; }
+  .cat-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 250px; }
   .cat-name { font-size: 1.35rem; }
   .cat-num { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .curtain, .is-armed .cat-tile { transition-duration: 0.3s; transition-delay: 0s !important; }
-  .curtain-pullwrap { animation: none !important; }
 }
 
 /* ── MOBILE ── */
@@ -528,6 +449,92 @@ footer {
   width: 40px; height: 1px; background: var(--border);
 }
 .body-nav-open .nav-links { display: none; }
+
+/* ══════════════════════════════════════════════
+   GLASS STYLE (jemný) – stejný jazyk jako na index.html
+   ══════════════════════════════════════════════ */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vmax 42vmax at 10% 6%,  rgba(74,128,136,0.38), transparent 70%),
+    radial-gradient(36vmax 36vmax at 94% 28%, rgba(143,191,196,0.50), transparent 70%),
+    radial-gradient(46vmax 46vmax at 18% 88%, rgba(47,93,98,0.24),  transparent 70%);
+}
+nav {
+  background: rgba(246,249,249,0.80);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border-bottom: 1px solid rgba(255,255,255,0.72);
+  box-shadow: 0 8px 30px rgba(47,93,98,0.10), inset 0 -1px 0 rgba(47,93,98,0.05);
+}
+.mobile-nav-overlay {
+  background: rgba(232,240,240,0.72);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+}
+/* Plovoucí skleněná kapsle místo celé lišty */
+nav {
+  top: 14px; left: 50%; right: auto;
+  width: min(1200px, calc(100% - 2rem));
+  transform: translateX(-50%);
+  padding: 0.6rem 0.7rem 0.6rem 1.6rem;
+  border: 1px solid rgba(255,255,255,0.72);
+  border-radius: 100px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(240,246,246,0.62) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 40px rgba(0,0,0,0.22);
+}
+.nav-links { gap: 0.3rem; }
+.nav-links a:not(.nav-cta) {
+  padding: 0.5rem 1rem; border-radius: 100px;
+  border: 1px solid transparent;
+  transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.nav-links a:not(.nav-cta) { color: #2E4549; }
+.nav-links a:not(.nav-cta)::after { display: none; }
+.nav-links a:not(.nav-cta):hover, .nav-links a.active {
+  background: rgba(255,255,255,0.7);
+  border-color: rgba(255,255,255,0.72);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 14px rgba(47,93,98,0.10);
+}
+.nav-cta { margin-left: 0.4rem; }
+@media (max-width: 960px) {
+  nav { top: 10px; padding: 0.55rem 0.9rem 0.55rem 1.3rem; }
+  .hamburger { padding: 0.5rem; }
+}
+
+/* Mobilní menu jako skutečné sklo */
+.mobile-nav-overlay {
+  background: rgba(225,236,237,0.28);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(32px) saturate(190%);
+}
+.mobile-nav-overlay::before {
+  content: ''; position: absolute; inset: 4.5rem 1.1rem 2rem; z-index: -1;
+  border-radius: 36px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.30) 100%);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(47,93,98,0.08), 0 24px 70px rgba(15,21,22,0.22);
+}
+.mobile-nav-overlay .nav-close {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 22px rgba(15,21,22,0.16);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.mobile-nav-divider { background: rgba(47,93,98,0.2); }
+/* odkazy se centrují uvnitř panelu, ne přes celou obrazovku */
+.mobile-nav-overlay { padding: 4.5rem 0 2rem; gap: 1.75rem; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  nav { background: rgba(246,249,249,0.96); }
+  .mobile-nav-overlay { background: var(--bg); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  nav { background: rgba(246,249,249,0.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mobile-nav-overlay { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 </style>
 </head>
 <body>
@@ -583,45 +590,20 @@ footer {
   </div>
 </div>
 
-<!-- OPONA – výběr kategorií -->
-<section id="opona" class="curtain-stage">
+<!-- VÝBĚR KATEGORIÍ – matné sklo a skleněná čočka -->
+<section id="opona" class="glass-stage">
   <div class="gal-inner">
     <div class="gal-top">
-      <div><div class="gal-tag">Vyberte si příběh</div><h2 class="gal-h">Odhrňte <em>oponu</em></h2></div>
+      <div><div class="gal-tag">Vyberte si příběh</div><h2 class="gal-h">Odkryjte <em>svůj příběh</em></h2></div>
       <a href="#sec-svatba" class="gal-link">Všechny fotky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </div>
-    <div class="curtain-scene" data-curtain>
+    <div class="glass-frame" data-glass>
       <div class="cat-grid">
         <a class="cat-tile" href="#sec-svatba" data-filter="svatba"><img src="images/svatba-80.jpg" alt="Svatební" loading="lazy" decoding="async"><div class="cat-label"><span class="cat-name">Svatební</span><span class="cat-num">110 fotek</span></div></a>
         <a class="cat-tile" href="#sec-rodina" data-filter="rodina"><img src="images/rodina-30.jpg" alt="Rodinné" loading="lazy" decoding="async"><div class="cat-label"><span class="cat-name">Rodinné</span><span class="cat-num">61 fotek</span></div></a>
         <a class="cat-tile" href="#sec-tehotenstvi" data-filter="tehotenstvi"><img src="images/tehotenstvi-10.jpg" alt="Těhotenské" loading="lazy" decoding="async"><div class="cat-label"><span class="cat-name">Těhotenské</span><span class="cat-num">93 fotek</span></div></a>
         <a class="cat-tile" href="#sec-portret" data-filter="portret"><img src="images/portret-08.jpg" alt="Portréty" loading="lazy" decoding="async"><div class="cat-label"><span class="cat-name">Portréty</span><span class="cat-num">37 fotek</span></div></a>
       </div>
-      <div class="curtain curtain-l" aria-hidden="true"></div>
-      <div class="curtain curtain-r" aria-hidden="true"></div>
-      <div class="curtain-rod" aria-hidden="true"></div>
-      <div class="curtain-cordbox">
-        <svg viewBox="0 0 48 300" width="48" height="300" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <g class="curtain-pullwrap">
-            <g class="curtain-pull" role="switch" tabindex="0" aria-checked="false" aria-label="Roztáhnout oponu a zobrazit kategorie">
-              <line x1="24" y1="-60" x2="24" y2="244" stroke="#D9C089" stroke-width="2.2"/>
-              <rect x="19" y="240" width="10" height="9" rx="2" fill="#C9A86A"/>
-              <path d="M16 249h16l3 12h-22z" fill="#B98A3E"/>
-              <path d="M15 261v22M19 261v26M23 261v28M27 261v26M31 261v22M35 261v18" stroke="#D9C089" stroke-width="2" stroke-linecap="round"/>
-              <circle class="curtain-focus" cx="24" cy="262" r="24"/>
-              <rect x="4" y="210" width="40" height="90" rx="18" fill="rgba(0,0,0,0)"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-      <p class="curtain-hint" aria-hidden="true">Zatáhněte<br>za provázek</p>
-    </div>
-    <div class="curtain-foot">
-      <button type="button" class="curtain-sound" aria-pressed="true">
-        <svg class="snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-        <svg class="snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
-        <span>Zvuk</span>
-      </button>
     </div>
   </div>
 </section>
@@ -992,114 +974,17 @@ lb.addEventListener('wheel', e => {
 }, { passive: false });
 window.addEventListener('resize', () => { if(lb.classList.contains('open')) resetZoom(false); });
 
-// ── OPONA: tah za provázek roztáhne závěs a odhalí kategorie
-(function(){
-  const scene = document.querySelector('[data-curtain]');
-  if(!scene) return;
-  const handle = scene.querySelector('.curtain-pull');
-  const grid = scene.querySelector('.cat-grid');
-  const tiles = Array.from(scene.querySelectorAll('.cat-tile'));
-  let open = false, interacted = false, soundOn = true, actx = null;
-  const soundBtn = document.querySelector('.curtain-sound');
-  try { if(localStorage.getItem('tp-sound') === 'off') soundOn = false; } catch(_) {}
-  if(soundBtn) soundBtn.setAttribute('aria-pressed', String(soundOn));
-
-  // zvuk závěsu: cvaknutí šňůrky + šustění látky (generované, žádný soubor)
-  function playCurtain(opening){
-    if(!soundOn) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if(actx.state === 'suspended') actx.resume();
-      const t = actx.currentTime;
-      const click = actx.createBufferSource();
-      const cl = Math.floor(actx.sampleRate * 0.03), cb = actx.createBuffer(1, cl, actx.sampleRate), cd = cb.getChannelData(0);
-      for(let i = 0; i < cl; i++) cd[i] = (Math.random()*2 - 1) * Math.pow(1 - i/cl, 3);
-      click.buffer = cb;
-      const cf = actx.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 2200; cf.Q.value = 0.8;
-      const cg = actx.createGain(); cg.gain.value = 0.5;
-      click.connect(cf); cf.connect(cg); cg.connect(actx.destination); click.start(t);
-      const dur = opening ? 1.5 : 1.0, st = t + 0.08;
-      const nl = Math.floor(actx.sampleRate * dur), nb = actx.createBuffer(1, nl, actx.sampleRate), nd = nb.getChannelData(0);
-      for(let i = 0; i < nl; i++) nd[i] = Math.random()*2 - 1;
-      const n = actx.createBufferSource(); n.buffer = nb;
-      const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
-      bp.frequency.setValueAtTime(opening ? 400 : 1400, st);
-      bp.frequency.exponentialRampToValueAtTime(opening ? 1400 : 400, st + dur);
-      const g = actx.createGain();
-      g.gain.setValueAtTime(0.0001, st);
-      g.gain.linearRampToValueAtTime(0.16, st + dur * 0.3);
-      g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
-      n.connect(bp); bp.connect(g); g.connect(actx.destination); n.start(st); n.stop(st + dur);
-    } catch(e) {}
-  }
-  if(soundBtn) soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundBtn.setAttribute('aria-pressed', String(soundOn));
-    try { localStorage.setItem('tp-sound', soundOn ? 'on' : 'off'); } catch(_) {}
-    if(soundOn){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch(_) {} }
+// ── jemné naklánění dlaždic kategorií
+document.querySelectorAll('#opona .cat-tile').forEach(it => {
+  it.addEventListener('pointermove', e => {
+    if(e.pointerType === 'touch') return;
+    const r = it.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    it.style.transition = 'transform 0.12s linear';
+    it.style.transform = 'perspective(900px) rotateY(' + (x * 9) + 'deg) rotateX(' + (-y * 9) + 'deg) scale(1.03)';
   });
-
-  scene.classList.add('is-armed');
-  grid.inert = true;
-
-  function setOpen(v, auto){
-    open = v;
-    if(!auto) interacted = true;
-    handle.setAttribute('aria-checked', String(v));
-    scene.classList.toggle('is-open', v);
-    grid.inert = !v;
-    playCurtain(v);
-  }
-
-  let dragging = false, moved = false, startY = 0, dy = 0;
-  handle.addEventListener('pointerdown', e => {
-    dragging = true; moved = false; startY = e.clientY; dy = 0;
-    handle.classList.add('dragging');
-    try { handle.setPointerCapture(e.pointerId); } catch(_) {}
-    e.preventDefault();
-  });
-  handle.addEventListener('pointermove', e => {
-    if(!dragging) return;
-    const raw = e.clientY - startY;
-    if(Math.abs(raw) > 4) moved = true;
-    dy = Math.max(0, Math.min(raw * 0.8, 40));
-    handle.style.transform = 'translateY(' + dy + 'px)';
-  });
-  handle.addEventListener('touchmove', e => { if(dragging) e.preventDefault(); }, { passive: false });
-  function release(commit){
-    if(!dragging) return;
-    dragging = false;
-    handle.classList.remove('dragging');
-    handle.style.transform = '';
-    if(commit && (!moved || dy >= 16)) setOpen(!open);
-  }
-  handle.addEventListener('pointerup', () => release(true));
-  handle.addEventListener('pointercancel', () => release(false));
-  handle.addEventListener('keydown', e => {
-    if(e.key === 'Enter' || e.key === ' '){
-      e.preventDefault();
-      handle.style.transform = 'translateY(26px)';
-      setTimeout(() => { handle.style.transform = ''; }, 160);
-      setOpen(!open);
-    }
-  });
-
-  // klepnutí na závěs ho taky otevře
-  scene.querySelectorAll('.curtain').forEach(c => c.addEventListener('click', () => { if(!open) setOpen(true); }));
-
-  // klik na kategorii = plynulý skok na danou sekci (obyčejná kotva)
-
-  // pojistka: když nikdo nezatáhne, po 10 s v záběru se závěs otevře sám
-  let autoT = null;
-  new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      clearTimeout(autoT);
-      if(e.isIntersecting && !interacted && !open){
-        autoT = setTimeout(() => { if(!interacted && !open) setOpen(true, true); }, 10000);
-      }
-    });
-  }, { threshold: 0.4 }).observe(scene);
-})();
+  it.addEventListener('pointerleave', () => { it.style.transition = ''; it.style.transform = ''; });
+});
 
 // ── Přímý odkaz na fotku z úvodní stránky (galerie.html#foto=svatba-55) otevře rovnou lightbox
 (function(){
