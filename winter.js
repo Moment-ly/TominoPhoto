@@ -85,7 +85,7 @@
   var gid = 0;
   function build(el, i) {
     var cs = getComputedStyle(el);
-    var r = parseFloat(cs.borderTopLeftRadius) || 0;
+    var r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, el.offsetHeight / 2);
     var w0 = el.offsetWidth;
     if (!w0) return;
     var inset = Math.min(r * 0.45, w0 * 0.22) + 3;
