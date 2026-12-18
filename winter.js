@@ -18,13 +18,14 @@
     '@keyframes wcapIn{from{opacity:0;transform:translateY(-10px) scaleY(.4);transform-origin:50% 100%}to{opacity:1;transform:none}}' +
     '#snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}' +
     '.rev-scroll-wrap{padding-top:22px;margin-top:-22px}' +
+    '@media(min-width:769px){nav,nav.scrolled{top:28px!important}}@media(max-width:768px){nav,nav.scrolled{top:22px!important}}' +
     '.svc-card{overflow:visible}.svc-card::before{left:24px}.svc-card:hover::before{width:calc(100% - 48px)}' +
     '@media (prefers-reduced-motion: reduce){.wcap{animation:none}}';
   document.head.appendChild(css);
 
   /* ---------- Sníh na horních hranách skleněných prvků ---------- */
   var SEL = ['#nav', 'nav', '.svc-card', '.pkg-card:not(.best)', '.pkg-badge', '.rev-card', '.proc-step',
-             '.float-badge', '.hero-dock', '.pkg-note', '.hero-frame'];
+             '.float-badge', '.glass-frame', '.hero-dock', '.pkg-note', '.hero-frame'];
   var targets = [];
   var seen = new Set();
   SEL.forEach(function (s) {
@@ -90,12 +91,14 @@
     var inset = Math.min(r * 0.45, w0 * 0.22) + 3;
     var w = Math.max(30, w0 - inset * 2);
     var T = Math.max(7, Math.min(17, w * 0.055));
-    if (cs.position === 'fixed') T = Math.min(T, Math.max(4, (parseFloat(cs.top) || 0) - 1));          // tloušťka sněhu podle šířky prvku
+    if (cs.position === 'fixed') T = Math.min(T, 12, Math.max(4, (parseFloat(cs.top) || 0) - 1));          // tloušťka sněhu podle šířky prvku
     var clipped = cs.overflow !== 'visible';
-    var host = el;
-    var left = inset, top = clipped ? -4 : -(BASE - 2);
-    if (el.matches('.hero-frame')) { host = el.parentElement; left = el.offsetLeft + inset; top = el.offsetTop - (BASE - 2); clipped = false; }
-    if (host === el && cs.position === 'static') el.style.position = 'relative';
+    var host = el, left = inset, top = -(BASE - 2);
+    if (clipped) {                       // prvek ořezává obsah -> sníh patří na rodiče
+      host = el.parentElement;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      left = el.offsetLeft + inset; top = el.offsetTop - (BASE - 2);
+    } else if (cs.position === 'static') el.style.position = 'relative';
 
     var cap = el._wcap;
     if (!cap) {
