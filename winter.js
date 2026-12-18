@@ -12,8 +12,8 @@
   /* ---------- CSS ---------- */
   var css = document.createElement('style');
   css.textContent =
-    '.wcap{position:absolute;pointer-events:none;z-index:6;height:30px;' +
-    'filter:drop-shadow(0 2px 2px rgba(47,93,98,.22));animation:wcapIn 1.1s cubic-bezier(.2,.8,.2,1) both}' +
+    '.wcap{position:absolute;pointer-events:none;z-index:6;height:26px;' +
+    'filter:drop-shadow(0 0 .8px rgba(60,100,120,.45)) drop-shadow(0 2px 2px rgba(40,80,95,.22));animation:wcapIn 1.1s cubic-bezier(.2,.8,.2,1) both}' +
     '.wcap svg{display:block;width:100%;height:100%;overflow:visible}' +
     '@keyframes wcapIn{from{opacity:0;transform:translateY(-10px) scaleY(.4);transform-origin:50% 100%}to{opacity:1;transform:none}}' +
     '#snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}' +
@@ -21,8 +21,8 @@
   document.head.appendChild(css);
 
   /* ---------- Sníh na horních hranách skleněných prvků ---------- */
-  var SEL = ['#nav', 'nav', '.svc-card', '.pkg-card', '.rev-card', '.proc-step',
-             '.float-badge', '.glass-frame', '.hero-dock', '.pkg-note', '.hero-frame'];
+  var SEL = ['#nav', 'nav', '.svc-card', '.pkg-card:not(.best)', '.pkg-badge', '.rev-card', '.proc-step',
+             '.float-badge', '.hero-dock', '.pkg-note', '.hero-frame'];
   var targets = [];
   var seen = new Set();
   SEL.forEach(function (s) {
@@ -41,27 +41,42 @@
     };
   }
 
-  function pathFor(w, rand) {
-    var d = 'M0,20 ';
-    var x = 0, seg;
-    while (x < w) {
-      seg = 30 + rand() * 34;
-      if (x + seg > w) seg = w - x;
-      var peak = 2 + rand() * 7;
-      var val = 14 + rand() * 4;
-      d += 'Q' + (x + seg / 2).toFixed(1) + ',' + (peak - 4).toFixed(1) + ' ' + (x + seg).toFixed(1) + ',' + val.toFixed(1) + ' ';
-      x += seg;
+  // hladká křivka přes body (Catmull-Rom -> bezier)
+  function smooth(pts) {
+    var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) +
+           ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) +
+           ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
     }
-    d += 'L' + w.toFixed(1) + ',20 ';
-    x = w;
-    while (x > 0) {
-      seg = 14 + rand() * 18;
-      if (x - seg < 0) seg = x;
-      var depth = 3 + rand() * 7;
-      d += 'Q' + (x - seg / 2).toFixed(1) + ',' + (20 + depth * 2).toFixed(1) + ' ' + (x - seg).toFixed(1) + ',20 ';
-      x -= seg;
+    return d;
+  }
+
+  var BASE = 19, VH = 26;   // spodní hrana sněhu (leží na hraně skla) a výška plátna
+  function pathFor(w, T, rand) {
+    // měkká „závěj“: tlustší uprostřed, na koncích se zužuje do ztracena
+    var ph1 = rand() * 6.28, ph2 = rand() * 6.28, ph3 = rand() * 6.28;
+    var f1 = 2 + rand() * 2, f2 = 5 + rand() * 3, f3 = 11 + rand() * 4;
+    var clumps = [];
+    for (var c = 0; c < Math.max(2, Math.round(w / 220)); c++) clumps.push([rand() * w, 22 + rand() * 40, 0.25 + rand() * 0.5]);
+    var step = Math.max(8, Math.min(14, w / 24)), n = Math.max(6, Math.round(w / step));
+    var top = [], bot = [];
+    for (var i = 0; i <= n; i++) {
+      var x = w * i / n, u = i / n;
+      var env = Math.pow(Math.sin(Math.PI * u), 0.55);
+      var nz = 0.55 + 0.22 * Math.sin(u * f1 * 6.28 + ph1) + 0.14 * Math.sin(u * f2 * 6.28 + ph2) + 0.06 * Math.sin(u * f3 * 6.28 + ph3);
+      for (var k = 0; k < clumps.length; k++) {
+        var dx = (x - clumps[k][0]) / clumps[k][1];
+        nz += clumps[k][2] * Math.exp(-dx * dx);
+      }
+      var h = env * T * Math.max(0.35, nz);
+      top.push([x, BASE - h]);
+      var lip = env * (1.2 + 1.6 * (0.5 + 0.5 * Math.sin(u * 17 + ph3)));   // jemný převis přes hranu
+      bot.push([x, BASE + lip]);
     }
-    return d + 'Z';
+    bot.reverse();
+    return smooth(top) + ' L' + bot[0][0].toFixed(1) + ',' + bot[0][1].toFixed(1) + ' ' + smooth(bot).replace(/^M[^C]*/, '') + ' Z';
   }
 
   var gid = 0;
@@ -70,14 +85,14 @@
     var r = parseFloat(cs.borderTopLeftRadius) || 0;
     var w0 = el.offsetWidth;
     if (!w0) return;
-    var inset = Math.min(r * 0.5, w0 * 0.28) + 2;
+    var inset = Math.min(r * 0.45, w0 * 0.22) + 3;
     var w = Math.max(30, w0 - inset * 2);
+    var T = Math.max(6, Math.min(15, w * 0.05));          // tloušťka sněhu podle šířky prvku
     var clipped = cs.overflow !== 'visible' || el.matches('.rev-card');
     var host = el;
-    var left = inset, top = clipped ? -1 : -16;
-    if (el.matches('.hero-frame')) { host = el.parentElement; left = el.offsetLeft + inset; top = el.offsetTop - 16; clipped = false; }
-    if (host !== el) { /* host už je pozicovaný (hero-tilt) */ }
-    else if (cs.position === 'static') el.style.position = 'relative';
+    var left = inset, top = clipped ? -4 : -(BASE - 2);
+    if (el.matches('.hero-frame')) { host = el.parentElement; left = el.offsetLeft + inset; top = el.offsetTop - (BASE - 2); clipped = false; }
+    if (host === el && cs.position === 'static') el.style.position = 'relative';
 
     var cap = el._wcap;
     if (!cap) {
@@ -93,10 +108,10 @@
     cap.style.top = top + 'px';
     cap.style.width = w + 'px';
     cap.innerHTML =
-      '<svg viewBox="0 0 ' + w.toFixed(1) + ' 30" preserveAspectRatio="none">' +
+      '<svg viewBox="0 0 ' + w.toFixed(1) + ' ' + VH + '" preserveAspectRatio="none">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f4f9fc"/><stop offset="1" stop-color="#cfe1ea"/></linearGradient></defs>' +
-      '<path d="' + pathFor(w, rng(i * 7919 + 13)) + '" fill="url(#' + id + ')" stroke="rgba(110,160,180,.55)" stroke-width="1"/></svg>';
+      '<stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f5f9fb"/><stop offset="1" stop-color="#cddde6"/></linearGradient></defs>' +
+      '<path d="' + pathFor(w, T, rng(i * 7919 + 13)) + '" fill="url(#' + id + ')"/></svg>';
   }
 
   function buildAll() { targets.forEach(build); }
